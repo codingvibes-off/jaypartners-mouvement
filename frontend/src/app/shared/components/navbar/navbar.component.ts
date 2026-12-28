@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, HostListener, OnDestroy, signal } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, OnDestroy, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { estActive } from '../../../core/guards/fonctionnalite.guard';
@@ -23,6 +23,7 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
   readonly estActive = estActive;
 
   private scrollTrigger?: ScrollTrigger;
+  private observateur?: ResizeObserver;
 
   menuOuvert = signal(false);
 
@@ -31,6 +32,7 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
     public lang: LangService,
     public coach: CoachService,
     private motivation: MotivationService,
+    private hote: ElementRef<HTMLElement>,
   ) {}
 
   allerVersDecouvrir(event: Event): void {
@@ -46,6 +48,12 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+    // Largeur de fenêtre, langue ou connexion : tout ce qui change la place prise par le menu.
+    this.observateur = new ResizeObserver(() => this.ajusterMenu());
+    for (const selecteur of ['.navbar-inner', '.menu-pilule', '.actions']) {
+      this.observateur.observe(this.hote.nativeElement.querySelector(selecteur)!);
+    }
+
     gsap.from('.navbar', { opacity: 0, y: -20, duration: 0.5, ease: 'power2.out' });
 
     this.scrollTrigger = ScrollTrigger.create({
@@ -64,6 +72,7 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.scrollTrigger?.kill();
+    this.observateur?.disconnect();
   }
 
   deconnexion(): void {
@@ -84,6 +93,25 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
   @HostListener('document:keydown.escape')
   onEchap(): void {
     this.fermerMenu();
+  }
+
+  /** Garde la présentation la plus large qui tient sans déborder. */
+  private ajusterMenu(): void {
+    const element = (selecteur: string) => this.hote.nativeElement.querySelector<HTMLElement>(selecteur)!;
+    const navbar = element('.navbar');
+    const inner = element('.navbar-inner');
+    const deborde = () =>
+      element('.actions').getBoundingClientRect().right >
+      inner.getBoundingClientRect().right - parseFloat(getComputedStyle(inner).paddingRight) + 1;
+
+    navbar.classList.remove('serre', 'compact');
+    if (window.innerWidth <= 1024) return; // burger déjà imposé par le CSS
+    // Sans transitions, sinon on mesurerait des tailles intermédiaires.
+    navbar.classList.add('mesure');
+    if (deborde()) navbar.classList.add('serre');
+    if (deborde()) navbar.classList.add('compact');
+    void navbar.offsetWidth; // applique les tailles finales avant de réactiver les transitions
+    navbar.classList.remove('mesure');
   }
 
   /** Le volet s'ouvre vers le bas avec un effet de rebond à l'atterrissage. */

@@ -1,0 +1,59 @@
+<section class="page">
+  @if (commande(); as c) {
+    <div class="carte" [class.paye]="vue() === 'paye'">
+      <div role="status">
+        <h1>{{ 'coaching.commande.' + vue() + 'Titre' | translate }}</h1>
+        <p class="texte">
+          {{ (vue() === 'attente' && attenteLongue() ? 'coaching.commande.attenteLongue' : 'coaching.commande.' + vue() + 'Texte') | translate }}
+        </p>
+      </div>
+
+      <dl>
+        <div><dt>{{ 'coaching.commande.pack' | translate }}</dt><dd>{{ c.nomOffre | localise: c.nomOffreEn : lang.langue() }}</dd></div>
+        @if (vue() === 'paye') {
+          <div><dt>{{ 'coaching.commande.montant' | translate }}</dt><dd>{{ c.montantPayeCentimes / 100 }} €</dd></div>
+          <div>
+            <dt>{{ 'coaching.commande.rendezVous' | translate }}</dt>
+            <dd>
+              @for (r of c.rendezVous; track $index) {
+                <span class="rdv">{{ libelleJour(r.jour) }}, {{ r.heure }}</span>
+              }
+            </dd>
+          </div>
+          @if (c.lieu) {
+            <div>
+              <dt>{{ 'coaching.commande.lieu' | translate }}</dt>
+              <dd>
+                {{ 'coaching.lieux.' + c.lieu | translate }}
+                @if (c.lieu === 'FITNESS_PARK') { <span class="rdv">{{ 'coaching.adresseFitnessPark' | translate }}</span> }
+                @if (c.adresseSeance) { <span class="rdv">{{ c.adresseSeance }}</span> }
+              </dd>
+            </div>
+          }
+        }
+        <div><dt>{{ 'coaching.commande.statut' | translate }}</dt><dd class="statut">{{ 'coaching.statuts.' + c.statut | translate }}</dd></div>
+      </dl>
+
+      @if (erreur()) {
+        <p class="erreur" role="alert">{{ 'coaching.commande.erreur' | translate }}</p>
+      }
+      <div class="boutons">
+        @if (vue() === 'paye' && c.factureDisponible) {
+          <a class="btn-primaire" [href]="lienFacture">{{ 'coaching.commande.facture' | translate }}</a>
+        }
+        @if (vue() === 'echec') {
+          @if (c.statut === 'EN_ATTENTE') {
+            <button type="button" class="btn-primaire" [disabled]="enCours()" (click)="reprendre()">{{ 'coaching.commande.reprendre' | translate }}</button>
+          }
+          <button type="button" [class]="c.statut === 'EN_ATTENTE' ? 'btn-secondaire' : 'btn-primaire'" [disabled]="enCours()" (click)="autresCreneaux()">
+            {{ 'coaching.commande.autresCreneaux' | translate }}
+          </button>
+        }
+      </div>
+    </div>
+  } @else if (introuvable()) {
+    <p role="alert">{{ 'coaching.commande.introuvable' | translate }}</p>
+  } @else {
+    <p>{{ 'commun.chargement' | translate }}</p>
+  }
+</section>

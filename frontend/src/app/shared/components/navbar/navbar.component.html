@@ -17,6 +17,9 @@
       @if (estActive('duo')) {
         <a routerLink="/duo" routerLinkActive="actif" class="menu-link">{{ 'nav.duo' | translate }}</a>
       }
+      @if (estActive('coaching')) {
+        <a routerLink="/coaching" routerLinkActive="actif" class="menu-link">{{ 'nav.coaching' | translate }}</a>
+      }
       @if (auth.estConnecte()) {
         <a routerLink="/calendrier" routerLinkActive="actif" class="menu-link">{{ 'nav.calendrier' | translate }}</a>
       }
@@ -65,7 +68,7 @@
           <span class="avatar">👤</span>
           <span class="prenom">{{ auth.utilisateurCourant()?.prenom }}</span>
         </div>
-        <button class="btn-secondaire" (click)="deconnexion()">{{ 'nav.deconnexion' | translate }}</button>
+        <button class="btn-secondaire btn-deconnexion" (click)="deconnexion()">{{ 'nav.deconnexion' | translate }}</button>
       } @else if (estActive('boutonsConnexion')) {
         <a routerLink="/connexion" class="lien-connexion">{{ 'nav.connexion' | translate }}</a>
         <a routerLink="/inscription" class="btn-primaire btn-inscription">{{ 'nav.inscription' | translate }}</a>
@@ -98,6 +101,9 @@
     @if (estActive('duo')) {
       <a routerLink="/duo" routerLinkActive="actif" class="menu-mobile-link" (click)="fermerMenu()">{{ 'nav.duo' | translate }}</a>
     }
+    @if (estActive('coaching')) {
+      <a routerLink="/coaching" routerLinkActive="actif" class="menu-mobile-link" (click)="fermerMenu()">{{ 'nav.coaching' | translate }}</a>
+    }
     @if (auth.estConnecte()) {
       <a routerLink="/calendrier" routerLinkActive="actif" class="menu-mobile-link" (click)="fermerMenu()">
         {{ 'nav.calendrier' | translate }}
@@ -111,5 +117,10 @@
     <a routerLink="/about" routerLinkActive="actif" class="menu-mobile-link" (click)="fermerMenu()">{{ 'nav.about' | translate }}</a>
     <a routerLink="/faq" routerLinkActive="actif" class="menu-mobile-link" (click)="fermerMenu()">{{ 'nav.faq' | translate }}</a>
     <a routerLink="/contact" routerLinkActive="actif" class="menu-mobile-link" (click)="fermerMenu()">{{ 'nav.contact' | translate }}</a>
+    @if (auth.estConnecte()) {
+      <button type="button" class="menu-mobile-link menu-mobile-deconnexion" (click)="fermerMenu(); deconnexion()">
+        {{ 'nav.deconnexion' | translate }}
+      </button>
+    }
   </nav>
 </header>

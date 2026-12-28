@@ -1,5 +1,6 @@
 const prisma = require("../lib/prisma");
 const { obtenirStripe, sessionPayeeEnTotalite } = require("../lib/stripe");
+const { traiterEvenement } = require("../lib/commandes");
 
 // Nécessite le corps BRUT de la requête (non parsé en JSON) pour vérifier la signature
 // Stripe — monté séparément dans server.js, avant express.json().
@@ -27,6 +28,9 @@ async function webhookAchats(req, res) {
       });
     }
   }
+
+  // Commandes de coaching. Une erreur ici renvoie un 500 : Stripe renverra l'événement.
+  await traiterEvenement(event);
 
   res.json({ received: true });
 }

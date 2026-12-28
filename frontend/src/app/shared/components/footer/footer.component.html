@@ -43,8 +43,8 @@
   </div>
 
   <div class="footer-bas">
-    <a href="#">{{ 'footer.conditions' | translate }}</a>
+    <a [href]="liensLegaux.cgv || '#'">{{ 'footer.conditions' | translate }}</a>
     <span class="footer-mention">{{ 'footer.mention' | translate: { annee: anneeCourante } }}</span>
-    <a href="#">{{ 'footer.confidentialite' | translate }}</a>
+    <a [href]="liensLegaux.confidentialite || '#'">{{ 'footer.confidentialite' | translate }}</a>
   </div>
 </footer>

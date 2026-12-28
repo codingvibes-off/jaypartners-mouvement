@@ -28,7 +28,7 @@ export class FaqComponent {
     { question: 'faq.q4.question', reponse: 'faq.q4.reponse', fonctionnalite: 'programmes' },
     { question: 'faq.q5.question', reponse: 'faq.q5.reponse' },
     { question: 'faq.q6.question', reponse: 'faq.q6.reponse', fonctionnalite: 'boutonsConnexion' },
-    { question: 'faq.q7.question', reponse: 'faq.q7.reponse' },
+    { question: 'faq.q7.question', reponse: estActive('coaching') ? 'faq.q7.reponseCoaching' : 'faq.q7.reponse' },
     { question: 'faq.q8.question', reponse: 'faq.q8.reponse', fonctionnalite: 'boutonsConnexion' },
   ] satisfies QuestionFaq[]).filter((q) => !q.fonctionnalite || estActive(q.fonctionnalite));
 

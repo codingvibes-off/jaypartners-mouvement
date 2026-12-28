@@ -1,0 +1,65 @@
+<form class="formulaire" (ngSubmit)="enregistrer()" #f="ngForm">
+  <h2>{{ (mouvement ? 'admin.form.titreModifier' : 'admin.form.titreCreer') | translate }}</h2>
+  <p class="aide">{{ 'admin.form.obligatoires' | translate }}</p>
+
+  <div class="champs">
+      <label>{{ 'admin.form.nom' | translate }}<input name="nom" maxlength="120" required [(ngModel)]="champs.nom" /></label>
+      <label>{{ 'admin.form.nomEn' | translate }}<input name="nomEn" maxlength="120" [(ngModel)]="champs.nomEn" /></label>
+      <label>{{ 'admin.form.muscleprincipal' | translate }}<input name="muscleprincipal" maxlength="80" list="muscles" autocomplete="off" required [(ngModel)]="champs.muscleprincipal" /></label>
+      <datalist id="muscles">
+        @for (muscle of muscles; track muscle) { <option [value]="muscle"></option> }
+      </datalist>
+      <label>{{ 'admin.form.niveau' | translate }}
+        <select name="niveau" required [(ngModel)]="champs.niveau">
+          @for (niveau of niveaux; track niveau) { <option [value]="niveau">{{ 'niveau.' + niveau | translate }}</option> }
+        </select>
+      </label>
+      <label>{{ 'admin.form.dureeConseillee' | translate }}<input type="number" name="dureeConseillee" min="1" max="3600" [(ngModel)]="champs.dureeConseillee" /></label>
+      <label class="large">{{ (mouvement ? 'admin.form.videoRemplacer' : 'admin.form.video') | translate }}
+        <input type="file" accept="video/*" (change)="choisirVideo($event)" />
+      </label>
+      <label class="large">{{ 'admin.form.description' | translate }}<textarea name="description" rows="3" maxlength="2000" [(ngModel)]="champs.description"></textarea></label>
+      <label>{{ 'admin.form.musclesSecondaires' | translate }}<input name="musclesSecondaires"  [(ngModel)]="champs.musclesSecondaires" /></label>
+      <label>{{ 'admin.form.materiel' | translate }}<input name="materiel"  [(ngModel)]="champs.materiel" /></label>
+      <label class="large">{{ 'admin.form.erreursFrequentes' | translate }}<textarea name="erreursFrequentes" rows="3"  [(ngModel)]="champs.erreursFrequentes"></textarea></label>
+      <label>{{ 'admin.form.regression' | translate }}<input name="regression" maxlength="300" [(ngModel)]="champs.regression" /></label>
+      <label>{{ 'admin.form.progression' | translate }}<input name="progression" maxlength="300" [(ngModel)]="champs.progression" /></label>
+  </div>
+
+  <details>
+    <summary>{{ 'admin.form.seances' | translate: { n: seancesChoisies.size } }}</summary>
+    <p class="aide">{{ 'admin.form.seancesAide' | translate }}</p>
+    <div class="seances">
+      @for (seance of seances(); track seance.id) {
+        <label class="seance">
+          <input type="checkbox" [name]="'seance-' + seance.id" [checked]="seancesChoisies.has(seance.id)" (change)="basculerSeance(seance.id)" />
+          {{ seance.titre | localise: seance.titreEn : lang.langue() }}
+        </label>
+      }
+    </div>
+  </details>
+
+  <details>
+    <summary>{{ 'admin.form.anglais' | translate }}</summary>
+    <p class="aide">{{ 'admin.form.anglaisAide' | translate }}</p>
+    <div class="champs">
+      <label>{{ 'admin.form.muscleprincipalEn' | translate }}<input name="muscleprincipalEn" maxlength="80" [(ngModel)]="champs.muscleprincipalEn" /></label>
+      <label class="large">{{ 'admin.form.description' | translate }}<textarea name="descriptionEn" rows="3" maxlength="2000" [(ngModel)]="champs.descriptionEn"></textarea></label>
+      <label>{{ 'admin.form.musclesSecondaires' | translate }}<input name="musclesSecondairesEn"  [(ngModel)]="champs.musclesSecondairesEn" /></label>
+      <label>{{ 'admin.form.materiel' | translate }}<input name="materielEn"  [(ngModel)]="champs.materielEn" /></label>
+      <label class="large">{{ 'admin.form.erreursFrequentes' | translate }}<textarea name="erreursFrequentesEn" rows="3"  [(ngModel)]="champs.erreursFrequentesEn"></textarea></label>
+      <label>{{ 'admin.form.regression' | translate }}<input name="regressionEn" maxlength="300" [(ngModel)]="champs.regressionEn" /></label>
+      <label>{{ 'admin.form.progression' | translate }}<input name="progressionEn" maxlength="300" [(ngModel)]="champs.progressionEn" /></label>
+    </div>
+  </details>
+
+  @if (erreur()) {
+    <p class="erreur" role="alert">{{ erreur() }}</p>
+  }
+  <div class="boutons">
+    <button class="btn-primaire" [disabled]="f.invalid || !pret() || enCours() || (!mouvement && !video)">
+      {{ (mouvement ? 'admin.form.enregistrer' : 'admin.creer') | translate }}
+    </button>
+    <button type="button" class="btn-secondaire" [disabled]="enCours()" (click)="ferme.emit()">{{ 'admin.form.annuler' | translate }}</button>
+  </div>
+</form>

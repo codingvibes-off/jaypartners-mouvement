@@ -1,0 +1,122 @@
+.formulaire {
+  margin-top: 24px;
+  padding: 24px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent-primary);
+  border-radius: 16px;
+}
+
+h2 {
+  font-size: 28px;
+}
+
+.aide {
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.champs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.champs label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.large {
+  grid-column: 1 / -1;
+}
+
+.champs input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  color-scheme: dark;
+  font: inherit;
+  font-size: 16px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+details {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+summary {
+  color: var(--accent-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.seances {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 16px;
+  max-height: 280px;
+  margin-top: 12px;
+  overflow-y: auto;
+}
+
+.seance {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.seance input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--accent-primary);
+}
+
+.erreur {
+  margin-top: 16px;
+  color: var(--danger);
+}
+
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  .formulaire {
+    padding: 18px;
+  }
+
+  .champs,
+  .seances {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

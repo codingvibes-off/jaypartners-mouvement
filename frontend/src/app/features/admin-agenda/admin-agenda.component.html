@@ -1,0 +1,217 @@
+<section class="page">
+  <a routerLink="/admin/videos" class="retour">
+    <app-icon nom="arrow-left" [taille]="14"></app-icon> {{ 'agenda.retour' | translate }}
+  </a>
+  <h1>{{ 'agenda.titre' | translate }}</h1>
+  <p class="aide">{{ 'agenda.sousTitre' | translate }}</p>
+
+  @if (message(); as m) {
+    <p class="message" [class.erreur]="m.erreur" role="status">{{ m.texte }}</p>
+  }
+
+  @if (agenda(); as a) {
+    <section class="bloc">
+      <h2>{{ 'agenda.clients.titre' | translate }}</h2>
+      <p class="total-clients">
+        <strong>{{ a.clients.length }}</strong>
+        {{ (a.clients.length > 1 ? 'agenda.clients.pluriel' : 'agenda.clients.singulier') | translate }}
+      </p>
+      @if (a.clients.length) {
+        <p class="aide">{{ 'agenda.clients.aide' | translate }}</p>
+        <div class="graphe" role="group" [attr.aria-label]="'agenda.clients.repartition' | translate">
+          @for (t of tranches(); track t.cle) {
+            <button
+              type="button"
+              class="colonne"
+              [class.attenuee]="trancheChoisie() && trancheChoisie() !== t.cle"
+              [class.inconnue]="t.cle === 'inconnu'"
+              [disabled]="!t.nombre"
+              [attr.aria-pressed]="trancheChoisie() === t.cle"
+              [attr.aria-label]="('agenda.clients.tranches.' + t.cle | translate) + ' : ' + t.nombre"
+              (click)="choisirTranche(t.cle)"
+            >
+              <span class="zone">
+                <span class="nombre">{{ t.nombre }}</span>
+                <span class="barre" [style.height.px]="t.hauteur"></span>
+              </span>
+              <span class="tranche">{{ 'agenda.clients.tranches.' + t.cle | translate }}</span>
+            </button>
+          }
+        </div>
+        <details [open]="listeOuverte()" (toggle)="listeOuverte.set($any($event.target).open)">
+          <summary>{{ 'agenda.clients.liste' | translate }} ({{ clientsAffiches().length }})</summary>
+          <div class="outils">
+            <button type="button" class="lien" (click)="plusAgesDabord.set(!plusAgesDabord())">
+              {{ (plusAgesDabord() ? 'agenda.clients.triAges' : 'agenda.clients.triJeunes') | translate }}
+            </button>
+            @if (trancheChoisie()) {
+              <button type="button" class="lien" (click)="trancheChoisie.set(null)">{{ 'agenda.clients.tous' | translate }}</button>
+            }
+          </div>
+          @for (c of clientsAffiches(); track c.id) {
+            <div class="ligne">
+              <div class="infos">
+                <strong>{{ c.prenom }} {{ c.nom }}@if (c.age !== null) { · {{ 'agenda.clients.age' | translate: { n: c.age } }} }</strong>
+                <span>{{ c.email }}</span>
+              </div>
+              <form class="annee" (ngSubmit)="enregistrerAnnee(c, annee.value)">
+                <label>
+                  {{ 'agenda.anneeNaissance' | translate }}
+                  <input #annee type="number" min="1900" [max]="anneeEnCours" [value]="c.anneeNaissance ?? ''" />
+                </label>
+                <button class="btn-secondaire" [disabled]="enCours()">{{ 'agenda.enregistrer' | translate }}</button>
+              </form>
+            </div>
+          }
+        </details>
+      }
+    </section>
+
+    <section class="bloc">
+      <h2>{{ 'agenda.rendezVous' | translate }}</h2>
+      @for (x of a.annulationsNonPrevenues; track $index) {
+        <p class="aide non-prevenu">
+          {{ 'agenda.nonPrevenu' | translate: { nom: x.client, email: x.email, date: libelleJour(x.jour) + ' ' + x.heure } }}
+        </p>
+      }
+      @for (r of aVenir(); track r.id) {
+        <div class="ligne">
+          <div class="infos">
+            <strong>{{ libelleJour(r.jour) }}, {{ r.heure }} – {{ r.heureFin }}</strong>
+            <span>{{ r.client.prenom }} {{ r.client.nom }} · {{ r.client.email }}@if (r.client.telephone) { · {{ r.client.telephone }} }</span>
+            @if (r.commande; as achat) {
+              <span>
+                {{ 'coaching.commande.pack' | translate }} : {{ achat.nomOffre }}
+                @if (achat.lieu) { · {{ 'coaching.lieux.' + achat.lieu | translate }} }
+                @if (achat.adresseSeance) { ({{ achat.adresseSeance }}) }
+              </span>
+            } @else {
+              <span>{{ 'agenda.ajouteManuellement' | translate }}</span>
+            }
+          </div>
+          @if (r.statut === 'CONFIRMEE') {
+            <button type="button" class="btn-secondaire" [disabled]="enCours()" (click)="annuler(r)">{{ 'agenda.supprimerClient' | translate }}</button>
+          } @else {
+            <span class="aide">{{ 'agenda.enAttente' | translate }}</span>
+          }
+        </div>
+      } @empty {
+        <p class="aide">{{ 'agenda.aucunRendezVous' | translate }}</p>
+      }
+
+      <details>
+        <summary>{{ 'agenda.ajouterRendezVous' | translate }}</summary>
+        <form class="champs" (ngSubmit)="ajouterReservation()" #f="ngForm">
+          <label>{{ 'agenda.date' | translate }}<input type="date" name="jour" required [(ngModel)]="reservation.jour" /></label>
+          <label>{{ 'agenda.heure' | translate }}<input type="time" name="heure" required [(ngModel)]="reservation.heure" /></label>
+          <label>{{ 'auth.prenom' | translate }}<input name="prenom" required [(ngModel)]="reservation.prenom" /></label>
+          <label>{{ 'agenda.nom' | translate }}<input name="nom" required [(ngModel)]="reservation.nom" /></label>
+          <label>{{ 'auth.email' | translate }}<input type="email" name="email" required [(ngModel)]="reservation.email" /></label>
+          <label>{{ 'agenda.telephone' | translate }}<input type="tel" name="telephone" [(ngModel)]="reservation.telephone" /></label>
+          <label>{{ 'agenda.anneeNaissance' | translate }}<input type="number" name="anneeNaissance" min="1900" [max]="anneeEnCours" step="1" [(ngModel)]="reservation.anneeNaissance" /></label>
+          <button class="btn-primaire" [disabled]="f.invalid || enCours()">{{ 'agenda.ajouter' | translate }}</button>
+        </form>
+      </details>
+    </section>
+
+    <section class="bloc">
+      <h2>{{ 'agenda.commandes' | translate }}</h2>
+      @if (!a.emailsConfigures) {
+        <p class="aide">{{ 'agenda.emailsNonConfigures' | translate }}</p>
+      }
+      @for (c of a.commandes; track c.id) {
+        <div class="ligne">
+          <div class="infos">
+            <strong>{{ c.client }} · {{ c.nomOffre }}</strong>
+            <span>{{ c.email }}@if (c.telephone) { · {{ c.telephone }} }</span>
+            @if (c.lieu) {
+              <span>{{ 'coaching.lieux.' + c.lieu | translate }}@if (c.adresseSeance) { ({{ c.adresseSeance }}) }</span>
+            }
+            @for (r of c.rendezVous; track $index) {
+              <span [class.annule]="r.statut === 'ANNULEE'">
+                {{ libelleJour(r.jour) }}, {{ r.heure }}@if (r.statut !== 'CONFIRMEE') { · {{ 'agenda.statuts.' + r.statut | translate }} }
+              </span>
+            }
+            <span>
+              {{ 'agenda.payeLe' | translate: { date: libelleJour(c.jour) } }} · {{ c.montantPayeCentimes / 100 }} € · {{ 'coaching.statuts.' + c.statut | translate }} ·
+              {{ 'agenda.seancesRestantes' | translate: { n: c.seancesRestantes, total: c.nombreSeances } }}
+            </span>
+            @if (c.emailsNonEnvoyes) {
+              <span class="probleme">{{ 'agenda.emailsNonEnvoyes' | translate: { n: c.emailsNonEnvoyes } }}</span>
+            }
+          </div>
+          <div class="actions-commande">
+            @if (c.emailsNonEnvoyes && a.emailsConfigures) {
+              <button type="button" class="btn-secondaire" [disabled]="enCours()" (click)="renvoyerEmails(c)">{{ 'agenda.renvoyer' | translate }}</button>
+            }
+            @if (c.facture) {
+              <a class="btn-secondaire" [href]="coaching.lienFacture(c.id, c.jeton)">{{ 'agenda.facture' | translate }} {{ c.facture }}</a>
+            }
+          </div>
+        </div>
+      } @empty {
+        <p class="aide">{{ 'agenda.aucuneCommande' | translate }}</p>
+      }
+    </section>
+
+    <section class="bloc">
+      <h2>{{ 'agenda.horaires' | translate }}</h2>
+      <p class="aide">{{ 'agenda.horairesAide' | translate }}</p>
+      <form (ngSubmit)="enregistrerPlages()" #fp="ngForm">
+        @for (jour of jours; track jour) {
+          <div class="jour-ligne">
+            <strong>{{ 'agenda.jours.' + jour | translate }}</strong>
+            <div class="plages">
+              @for (plage of a.plages; track plage; let i = $index) {
+                @if (plage.jour === jour) {
+                  <div class="plage">
+                    <input type="time" [name]="'debut' + i" required [(ngModel)]="plage.debut" [attr.aria-label]="'agenda.de' | translate" />
+                    –
+                    <input type="time" [name]="'fin' + i" required [(ngModel)]="plage.fin" [attr.aria-label]="'agenda.a' | translate" />
+                    <button type="button" class="icone" (click)="retirerPlage(i)" [attr.aria-label]="'agenda.supprimer' | translate">
+                      <app-icon nom="close" [taille]="14"></app-icon>
+                    </button>
+                  </div>
+                }
+              }
+              <button type="button" class="lien" (click)="ajouterPlage(jour)">+ {{ 'agenda.ajouterPlage' | translate }}</button>
+            </div>
+          </div>
+        }
+        <button class="btn-primaire" [disabled]="fp.invalid || enCours()">{{ 'agenda.enregistrer' | translate }}</button>
+      </form>
+    </section>
+
+    <section class="bloc">
+      <h2>{{ 'agenda.reglages' | translate }}</h2>
+      <form class="champs" (ngSubmit)="enregistrerReglages()" #fr="ngForm">
+        <label>{{ 'agenda.duree' | translate }}<input type="number" name="duree" min="15" max="240" required [(ngModel)]="a.reglages.dureeMin" /></label>
+        <label>{{ 'agenda.pause' | translate }}<input type="number" name="pause" min="0" max="120" required [(ngModel)]="a.reglages.pauseMin" /></label>
+        <label>{{ 'agenda.delai' | translate }}<input type="number" name="delai" min="0" max="336" required [(ngModel)]="a.reglages.delaiMinHeures" /></label>
+        <label>{{ 'agenda.horizon' | translate }}<input type="number" name="horizon" min="1" max="180" required [(ngModel)]="a.reglages.horizonJours" /></label>
+        <button class="btn-primaire" [disabled]="fr.invalid || enCours()">{{ 'agenda.enregistrer' | translate }}</button>
+      </form>
+    </section>
+
+    <section class="bloc">
+      <h2>{{ 'agenda.absences' | translate }}</h2>
+      @for (x of a.indisponibilites; track x.id) {
+        <div class="ligne">
+          <div class="infos">
+            <strong>{{ libelleJour(x.du) }}@if (x.au !== x.du) { → {{ libelleJour(x.au) }} }</strong>
+            @if (x.motif) { <span>{{ x.motif }}</span> }
+          </div>
+          <button type="button" class="btn-secondaire" [disabled]="enCours()" (click)="supprimerAbsence(x.id)">{{ 'agenda.supprimer' | translate }}</button>
+        </div>
+      }
+      <form class="champs" (ngSubmit)="ajouterAbsence()" #fa="ngForm">
+        <label>{{ 'agenda.du' | translate }}<input type="date" name="du" required [(ngModel)]="absence.du" /></label>
+        <label>{{ 'agenda.au' | translate }}<input type="date" name="au" required [(ngModel)]="absence.au" /></label>
+        <label>{{ 'agenda.motif' | translate }}<input name="motif" maxlength="200" [(ngModel)]="absence.motif" /></label>
+        <button class="btn-primaire" [disabled]="fa.invalid || enCours()">{{ 'agenda.ajouter' | translate }}</button>
+      </form>
+    </section>
+  } @else if (!message()) {
+    <p class="aide">{{ 'commun.chargement' | translate }}</p>
+  }
+</section>

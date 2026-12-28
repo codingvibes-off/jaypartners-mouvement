@@ -80,22 +80,40 @@
         <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
       </svg>
     </a>
-    <a
-      href="https://calendly.com/jaypartners-coach"
-      target="_blank"
-      rel="noopener"
-      class="fab-item"
-      style="transition-delay: 200ms"
-      title="Calendly"
-      aria-label="Calendly"
-    >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22">
-        <rect x="3" y="5" width="18" height="16" rx="2" />
-        <path d="M3 9.5h18" />
-        <path d="M8 3v4M16 3v4" />
-        <circle cx="12" cy="14.5" r="1.6" fill="currentColor" stroke="none" />
-      </svg>
-    </a>
+    @if (estActive('coaching')) {
+      <a
+        routerLink="/coaching"
+        class="fab-item"
+        style="transition-delay: 200ms"
+        [title]="'nav.coaching' | translate"
+        [attr.aria-label]="'nav.coaching' | translate"
+        (click)="fermer()"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22">
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M3 9.5h18" />
+          <path d="M8 3v4M16 3v4" />
+          <circle cx="12" cy="14.5" r="1.6" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    } @else {
+      <a
+        href="https://calendly.com/jaypartners-coach"
+        target="_blank"
+        rel="noopener"
+        class="fab-item"
+        style="transition-delay: 200ms"
+        title="Calendly"
+        aria-label="Calendly"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22">
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M3 9.5h18" />
+          <path d="M8 3v4M16 3v4" />
+          <circle cx="12" cy="14.5" r="1.6" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    }
   </div>
 
   <button

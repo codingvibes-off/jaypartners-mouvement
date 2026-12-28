@@ -247,3 +247,186 @@ model UserBadge {
 
   @@unique([userId, badgeId])
 }
+
+// -----------------------------
+// COACHING : OFFRES, AGENDA ET RENDEZ-VOUS
+// -----------------------------
+// L'agenda du site est la seule source de disponibilités (aucun calendrier externe).
+
+// Pack de séances de coaching. Le prix affiché et facturé vient toujours d'ici.
+model Offre {
+  id            String  @id // identifiant lisible, utilisé dans l'URL de réservation
+  nom           String
+  nomEn         String?
+  nombreSeances Int
+  prixCentimes  Int
+  stripePriceId String?
+  active        Boolean @default(true)
+  ordre         Int     @default(0)
+
+  commandes Commande[]
+}
+
+// Client identifié par son e-mail, sans compte requis (indépendant de User).
+model Client {
+  id        String   @id @default(cuid())
+  prenom    String
+  nom       String
+  email     String   @unique
+  telephone String?
+  anneeNaissance Int? // facultative, sert à la répartition par âge
+  createdAt DateTime @default(now())
+
+  reservations Reservation[]
+  commandes    Commande[]
+}
+
+// Une seule ligne (id = 1).
+model ReglageAgenda {
+  id             Int @id @default(1)
+  dureeMin       Int @default(60) // durée d'une séance
+  pauseMin       Int @default(15) // battement entre deux séances
+  delaiMinHeures Int @default(24) // délai minimum avant une réservation en ligne
+  horizonJours   Int @default(60) // jusqu'à combien de jours à l'avance réserver
+}
+
+// Horaires d'ouverture récurrents, en minutes depuis minuit, heure de Paris.
+model PlageHoraire {
+  id       String      @id @default(cuid())
+  jour     JourSemaine
+  debutMin Int
+  finMin   Int
+}
+
+// Congés, absences : aucun créneau proposé entre `debut` et `fin`.
+model Indisponibilite {
+  id    String   @id @default(cuid())
+  debut DateTime
+  fin   DateTime
+  motif String?
+}
+
+enum StatutReservation {
+  EN_ATTENTE_PAIEMENT
+  CONFIRMEE
+  ANNULEE
+  TERMINEE
+}
+
+// Le chevauchement de deux rendez-vous actifs est interdit par la base elle-même : voir la
+// contrainte "Reservation_sans_chevauchement" dans la migration (non exprimable en Prisma).
+model Reservation {
+  id        String            @id @default(cuid())
+  client    Client            @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  clientId  String
+  commande  Commande?         @relation(fields: [commandeId], references: [id], onDelete: Restrict)
+  commandeId String? // null : rendez-vous ajouté à la main dans l'agenda
+  debut     DateTime
+  fin       DateTime
+  statut    StatutReservation @default(EN_ATTENTE_PAIEMENT)
+  expireLe  DateTime? // fin du blocage temporaire pendant le paiement
+  createdAt DateTime          @default(now())
+
+  emails EmailCommande[]
+
+  @@index([debut])
+  @@index([commandeId])
+}
+
+enum LieuSeance {
+  FITNESS_PARK
+  DOMICILE
+}
+
+enum StatutPaiement {
+  EN_ATTENTE
+  PAYE
+  ECHOUE
+  REMBOURSE
+}
+
+// Achat d'un pack de coaching. Ne passe à PAYE que sur webhook Stripe signé (lib/commandes.js).
+model Commande {
+  id                    String         @id @default(cuid())
+  jetonAcces            String         @unique // accès du client à sa commande, sans compte
+  client                Client         @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  clientId              String
+  offre                 Offre          @relation(fields: [offreId], references: [id], onDelete: Restrict)
+  offreId               String
+  // Copie des informations au moment de l'achat : la facture ne change pas si elles évoluent.
+  prenom                String
+  nom                   String
+  email                 String
+  telephone             String?
+  anneeNaissance        Int? // recopiée sur la fiche client après paiement
+  adresse               String? // adresse de facturation saisie sur Stripe
+  lieu                  LieuSeance? // null : commande antérieure au choix du lieu
+  adresseSeance         String? // où se rendre pour une séance à domicile
+  nomOffre              String
+  nombreSeances         Int
+  montantCentimes       Int
+  montantPayeCentimes   Int            @default(0)
+  montantRembourseCentimes Int         @default(0)
+  statut                StatutPaiement @default(EN_ATTENTE)
+  stripeSessionId       String?        @unique
+  stripePaymentIntentId String?        @unique
+  cgvAccepteesLe        DateTime
+  expireLe              DateTime // fin du blocage des créneaux si le paiement n'aboutit pas
+  payeLe                DateTime?
+  createdAt             DateTime       @default(now())
+
+  reservations Reservation[]
+  facture      Facture?
+  emails       EmailCommande[]
+}
+
+// Une seule facture par commande, créée après paiement et conservée telle quelle.
+model Facture {
+  id              String   @id @default(cuid())
+  commande        Commande @relation(fields: [commandeId], references: [id], onDelete: Restrict)
+  commandeId      String   @unique
+  numero          String   @unique
+  montantCentimes Int
+  pdf             Bytes
+  createdAt       DateTime @default(now())
+}
+
+// Numérotation des factures : continue et sans trou, par année.
+model CompteurFacture {
+  annee   Int @id
+  dernier Int
+}
+
+enum TypeEmail {
+  ADMIN_RESERVATION
+  CLIENT_CONFIRMATION
+  ADMIN_CRENEAU_PERDU
+  CLIENT_CRENEAU_PERDU
+  CLIENT_SEANCE_ANNULEE
+}
+
+enum StatutEmail {
+  A_ENVOYER
+  ENVOYE
+  ECHEC
+}
+
+// Lié à une commande, ou à un seul rendez-vous (séance annulée depuis l'agenda).
+// File d'envoi : un e-mail en erreur est réessayé, puis signalé dans l'agenda admin.
+model EmailCommande {
+  id            String      @id @default(cuid())
+  commande      Commande?   @relation(fields: [commandeId], references: [id], onDelete: Cascade)
+  commandeId    String?
+  reservation   Reservation? @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+  reservationId String?
+  type          TypeEmail
+  statut        StatutEmail @default(A_ENVOYER)
+  tentatives    Int         @default(0)
+  prochainEssai DateTime    @default(now())
+  erreur        String?
+  envoyeLe      DateTime?
+
+  @@unique([commandeId, type])
+  @@unique([reservationId, type])
+  @@index([statut, prochainEssai])
+}

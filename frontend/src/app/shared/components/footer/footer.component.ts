@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -13,6 +14,7 @@ import { estActive } from '../../../core/guards/fonctionnalite.guard';
 export class FooterComponent {
   /** Sections masquées selon environment.fonctionnalites. */
   readonly estActive = estActive;
+  readonly liensLegaux = environment.liensLegaux;
 
   anneeCourante = new Date().getFullYear();
 }

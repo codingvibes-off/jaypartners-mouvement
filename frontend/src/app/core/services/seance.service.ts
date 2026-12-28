@@ -25,6 +25,11 @@ export class SeanceService {
       .pipe(map((rangees) => rangees.flatMap((r) => r.seances)));
   }
 
+  /** Toutes les séances, même sans vidéo (écrans d'administration). */
+  obtenirToutes(): Observable<Seance[]> {
+    return this.http.get<RangeeSeances[]>(this.baseUrl).pipe(map((rangees) => rangees.flatMap((r) => r.seances)));
+  }
+
   obtenirDetail(id: string, jeton?: string): Observable<Seance> {
     const params: { jeton?: string; avecVideo?: string } = jeton ? { jeton } : {};
     if (environment.seulementAvecVideo) params.avecVideo = 'true';

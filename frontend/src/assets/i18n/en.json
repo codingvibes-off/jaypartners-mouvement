@@ -11,7 +11,8 @@
     "connexion": "Log in",
     "inscription": "Sign up",
     "deconnexion": "Log out",
-    "duo": "Duo"
+    "duo": "Duo",
+    "coaching": "Book a session – Coaching"
   },
   "lang": {
     "fr": "FR",
@@ -98,12 +99,30 @@
     "aucunProgramme": "📭 No program available for this universe right now."
   },
   "univers": {
-    "force": { "label": "Strength", "tagline": "Build your raw power." },
-    "pilates": { "label": "Pilates", "tagline": "Control, bracing, precision." },
-    "mobilite": { "label": "Mobility", "tagline": "Range of motion, flexibility, recovery." },
-    "athletisme": { "label": "Athletics", "tagline": "Speed, cardio, stride." },
-    "hyrox": { "label": "Hyrox", "tagline": "The ultimate functional race." },
-    "explosivite": { "label": "Explosiveness", "tagline": "Power and vertical spring." }
+    "force": {
+      "label": "Strength",
+      "tagline": "Build your raw power."
+    },
+    "pilates": {
+      "label": "Pilates",
+      "tagline": "Control, bracing, precision."
+    },
+    "mobilite": {
+      "label": "Mobility",
+      "tagline": "Range of motion, flexibility, recovery."
+    },
+    "athletisme": {
+      "label": "Athletics",
+      "tagline": "Speed, cardio, stride."
+    },
+    "hyrox": {
+      "label": "Hyrox",
+      "tagline": "The ultimate functional race."
+    },
+    "explosivite": {
+      "label": "Explosiveness",
+      "tagline": "Power and vertical spring."
+    }
   },
   "seanceDetail": {
     "chargement": "Loading session...",
@@ -117,7 +136,15 @@
   "engagement": {
     "titre": "Make the commitment",
     "texte": "For real results, follow this session for at least 1 month. Pick your fixed day:",
-    "jours": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    "jours": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
     "confirmation": "Commitment made for {{jour}}. See you every week for at least 4 weeks.",
     "changerJour": "Change day",
     "annuler": "Cancel commitment",
@@ -159,7 +186,15 @@
     "vide": "You haven't logged any sessions yet. Start a workout to get going!",
     "moisPrecedent": "Previous month",
     "moisSuivant": "Next month",
-    "jours": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    "jours": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
     "seancesDu": "Sessions on {{jour}}",
     "seanceParDefaut": "Session",
     "recapVide": "Click a day marked with a dot to see the recap of sessions completed."
@@ -196,7 +231,8 @@
     },
     "q7": {
       "question": "How do I contact Jay or follow updates on social media?",
-      "reponse": "Head to the Contact page, or use the floating button at the bottom right of the screen: you'll find WhatsApp, Instagram, TikTok, YouTube, LinkedIn, and Calendly to book a coaching session."
+      "reponse": "Head to the Contact page, or use the floating button at the bottom right of the screen: you'll find WhatsApp, Instagram, TikTok, YouTube, LinkedIn, and Calendly to book a coaching session.",
+      "reponseCoaching": "Head to the Contact page, or use the floating button at the bottom right of the screen: you'll find WhatsApp, Instagram, TikTok, YouTube and LinkedIn. To book a coaching session, go to “Book a session – Coaching” in the menu."
     },
     "q8": {
       "question": "I forgot my password, or I'm having a technical issue: what should I do?",
@@ -287,8 +323,8 @@
     "plusInfos": "More info"
   },
   "admin": {
-    "titre": "Movement videos",
-    "sousTitre": "Upload a video for each movement. Cloudflare Stream encoding usually takes a few dozen seconds.",
+    "titre": "Movements and videos",
+    "sousTitre": "Create movements, edit their title and details, and add their video. Video encoding usually takes a few dozen seconds.",
     "recherche": "Search a movement…",
     "chargement": "Loading movements…",
     "aucunResultat": "No movement matches this search.",
@@ -302,10 +338,190 @@
     "erreurDemarrageUpload": "Couldn't start the upload",
     "erreurEnvoi": "Upload to Cloudflare failed",
     "erreurEncodage": "Encoding failed",
-    "erreurEncodageLong": "Encoding took too long, try again later"
+    "erreurEncodageLong": "Encoding took too long, try again later",
+    "creer": "Create a movement",
+    "modifier": "Edit",
+    "erreurTaille": "Video too large (200 MB maximum)",
+    "form": {
+      "titreCreer": "New movement",
+      "titreModifier": "Edit movement",
+      "obligatoires": "Fields marked * are required.",
+      "nom": "Title *",
+      "muscleprincipal": "Main muscle *",
+      "niveau": "Level *",
+      "dureeConseillee": "Recommended duration (seconds)",
+      "video": "Video * (200 MB maximum)",
+      "videoRemplacer": "Replace the video (optional)",
+      "description": "Description",
+      "musclesSecondaires": "Secondary muscles (comma-separated)",
+      "materiel": "Equipment (comma-separated)",
+      "erreursFrequentes": "Common mistakes (one per line)",
+      "regression": "Easier version",
+      "progression": "Harder version",
+      "seances": "Sessions containing this movement ({{n}})",
+      "seancesAide": "A movement only appears in a session if you tick it here. It is added at the end of the session.",
+      "anglais": "English translation (optional)",
+      "anglaisAide": "Without a translation, the French text is shown.",
+      "enregistrer": "Save",
+      "annuler": "Cancel",
+      "erreur": "Saving failed. Please try again.",
+      "erreurChargement": "Sessions could not be loaded. Close the form and try again.",
+      "nomEn": "English title (optional)",
+      "muscleprincipalEn": "Main muscle"
+    }
   },
   "pdf": {
     "mouvements": "Session movements",
     "series": "sets"
+  },
+  "coaching": {
+    "badge": "Coaching",
+    "titre": "Book your <span class=\"accent-gold\">coaching.</span>",
+    "sousTitre": "Choose your package, then the time slots that suit you.",
+    "uneSeance": "1 coaching session",
+    "nSeances": "{{n}} coaching sessions",
+    "reserverSeance": "Book my session",
+    "reserverPack": "Book my package",
+    "erreurChargement": "This page can't be loaded right now. Please try again in a moment.",
+    "retourOffres": "Back to packages",
+    "duree": "{{n}} min per session",
+    "aucunCreneau": "No slots available at the moment. Contact me to find a date.",
+    "heureParis": "Times shown in Paris time",
+    "compteur": "You have selected {{n}} of {{total}} sessions.",
+    "compteurPluriel": "You have selected {{n}} of {{total}} sessions.",
+    "retirer": "Remove",
+    "continuer": "Continue",
+    "choisisEncore": "Sessions left to select: {{n}}",
+    "choisisJour": "Choose a day",
+    "coordonnees": "Your details",
+    "accepte": "I accept the",
+    "cgv": "terms and conditions of sale",
+    "et": "and the",
+    "confidentialite": "privacy policy",
+    "modifierCreneaux": "Change my slots",
+    "payer": "Pay €{{prix}}",
+    "redirection": "Redirecting to payment...",
+    "paiementSecurise": "Secure payment by Stripe. Your slots are held for 30 minutes.",
+    "total": "Total",
+    "erreurFormulaire": "Check your details, one field is incorrect.",
+    "erreurTentatives": "Too many attempts. Try again in a few minutes.",
+    "erreurIndisponible": "Online payment is not available yet.",
+    "erreurPaiement": "Payment could not start. You have not been charged, please try again.",
+    "erreurCreneauPris": "One of your slots has just been booked. Please choose another.",
+    "statuts": {
+      "EN_ATTENTE": "Pending",
+      "PAYE": "Paid",
+      "ECHOUE": "Failed",
+      "REMBOURSE": "Refunded"
+    },
+    "commande": {
+      "introuvable": "Booking not found. Check the link you received.",
+      "payeTitre": "Payment confirmed!",
+      "payeTexte": "Your JayPartners booking is confirmed. You will receive a confirmation email with your invoice and a summary of your sessions.",
+      "echecTitre": "Payment not confirmed",
+      "echecTexte": "Your payment could not be confirmed. No appointment has been finalised. You can try your payment again.",
+      "attenteTitre": "Confirmation in progress",
+      "attenteTexte": "We are waiting for your payment to be confirmed. This page updates by itself.",
+      "attenteLongue": "Confirmation is taking longer than expected. Do not pay again: you will receive an email as soon as it arrives.",
+      "rembourseTitre": "Payment refunded",
+      "rembourseTexte": "This order has been refunded. Upcoming sessions are no longer booked.",
+      "pack": "Package",
+      "montant": "Amount paid",
+      "rendezVous": "Appointments",
+      "statut": "Payment status",
+      "facture": "Download invoice",
+      "reprendre": "Try payment again",
+      "autresCreneaux": "Choose other slots",
+      "erreur": "Something went wrong. Please try again.",
+      "lieu": "Location"
+    },
+    "ouCoaching": "Where would you like your coaching?",
+    "lieux": {
+      "FITNESS_PARK": "Fitness Park gym",
+      "DOMICILE": "At home"
+    },
+    "adresseSeance": "Coaching address (street, postcode, city)",
+    "adresseFitnessPark": "600 Avenue de Paris, 79000 Niort"
+  },
+  "agenda": {
+    "anneeNaissance": "Year of birth (optional)",
+    "clients": {
+      "titre": "My clients",
+      "singulier": "client",
+      "pluriel": "clients",
+      "aide": "Breakdown by age. Tap a bar to see the clients in that age group.",
+      "repartition": "Number of clients per age group",
+      "liste": "Client list",
+      "triJeunes": "Sort: youngest to oldest",
+      "triAges": "Sort: oldest to youngest",
+      "tous": "Show all clients",
+      "age": "{{n}} years old",
+      "tranches": {
+        "moins18": "-18",
+        "18-24": "18-24",
+        "25-34": "25-34",
+        "35-44": "35-44",
+        "45-54": "45-54",
+        "55-64": "55-64",
+        "65plus": "65+",
+        "inconnu": "Unknown"
+      }
+    },
+    "titre": "Coaching calendar",
+    "sousTitre": "Your hours, time off and appointments. Clients only see free slots.",
+    "retour": "Back to admin",
+    "enregistre": "Saved.",
+    "erreur": "Something went wrong. Please try again.",
+    "rendezVous": "Upcoming appointments",
+    "aucunRendezVous": "No upcoming appointments.",
+    "enAttente": "Payment in progress",
+    "confirmerAnnulation": "Remove {{nom}} from the slot on {{date}}? The slot will be bookable again and the client will be notified by email. They are not refunded automatically.",
+    "ajouterRendezVous": "Add an appointment made outside the site",
+    "date": "Date",
+    "heure": "Time",
+    "nom": "Last name",
+    "telephone": "Phone (optional)",
+    "ajouter": "Add",
+    "horaires": "Weekly hours",
+    "horairesAide": "Days without hours offer no slots. Paris time.",
+    "ajouterPlage": "Add hours",
+    "de": "Start time",
+    "a": "End time",
+    "enregistrer": "Save",
+    "supprimer": "Delete",
+    "reglages": "Session settings",
+    "duree": "Session length (min)",
+    "pause": "Break between sessions (min)",
+    "delai": "Minimum notice (h)",
+    "horizon": "Bookable up to (days)",
+    "absences": "Time off",
+    "du": "From",
+    "au": "To (inclusive)",
+    "motif": "Reason (optional)",
+    "jours": {
+      "LUNDI": "Monday",
+      "MARDI": "Tuesday",
+      "MERCREDI": "Wednesday",
+      "JEUDI": "Thursday",
+      "VENDREDI": "Friday",
+      "SAMEDI": "Saturday",
+      "DIMANCHE": "Sunday"
+    },
+    "commandes": "Paid orders",
+    "aucuneCommande": "No orders yet.",
+    "seancesRestantes": "{{n}} of {{total}} session(s) left",
+    "emailsNonConfigures": "The email service is not configured: messages are waiting.",
+    "emailsNonEnvoyes": "{{n}} email(s) not sent",
+    "renvoyer": "Resend emails",
+    "facture": "Invoice",
+    "supprimerClient": "Remove from slot",
+    "ajouteManuellement": "Added manually",
+    "payeLe": "Paid on {{date}}",
+    "statuts": {
+      "EN_ATTENTE_PAIEMENT": "pending",
+      "ANNULEE": "removed",
+      "TERMINEE": "completed"
+    },
+    "nonPrevenu": "The cancellation email could not be sent to {{nom}} ({{email}}) for the session on {{date}}. Please contact them directly."
   }
 }

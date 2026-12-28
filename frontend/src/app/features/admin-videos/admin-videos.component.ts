@@ -5,7 +5,9 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MouvementService } from '../../core/services/mouvement.service';
 import { Mouvement } from '../../core/models/models';
+import { MouvementFormComponent, MouvementEnregistre } from './mouvement-form.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
+import { estActive } from '../../core/guards/fonctionnalite.guard';
 import { LangService } from '../../core/services/lang.service';
 import { LocalisePipe } from '../../shared/pipes/localise.pipe';
 
@@ -18,19 +20,25 @@ interface EtatUpload {
 }
 
 const INTERVALLE_POLLING_MS = 3000;
+/** Limite de Cloudflare Stream pour un envoi direct. */
+const TAILLE_VIDEO_MAX = 200 * 1000 * 1000;
 const TENTATIVES_MAX = 40; // ~2 minutes
 
 @Component({
   selector: 'app-admin-videos',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, IconComponent, TranslatePipe, LocalisePipe],
+  imports: [CommonModule, MouvementFormComponent, FormsModule, RouterLink, IconComponent, TranslatePipe, LocalisePipe],
   templateUrl: './admin-videos.component.html',
   styleUrls: ['./admin-videos.component.css'],
 })
 export class AdminVideosComponent implements OnInit, OnDestroy {
+  readonly estActive = estActive;
+
   mouvements = signal<Mouvement[]>([]);
   chargement = signal(true);
   filtre = signal('');
+  /** Formulaire ouvert : 'nouveau', un mouvement à modifier, ou fermé. */
+  edition = signal<Mouvement | 'nouveau' | null>(null);
   etatsUpload = signal<Record<string, EtatUpload>>({});
 
   private intervallesActifs: ReturnType<typeof setInterval>[] = [];
@@ -58,7 +66,26 @@ export class AdminVideosComponent implements OnInit, OnDestroy {
   get mouvementsFiltres(): Mouvement[] {
     const filtre = this.filtre().trim().toLowerCase();
     if (!filtre) return this.mouvements();
-    return this.mouvements().filter((m) => m.nom.toLowerCase().includes(filtre));
+    return this.mouvements().filter((m) => `${m.nom} ${m.nomEn ?? ''}`.toLowerCase().includes(filtre));
+  }
+
+  get mouvementEdite(): Mouvement | null {
+    const edition = this.edition();
+    return edition === 'nouveau' ? null : edition;
+  }
+
+  ouvrir(cible: Mouvement | 'nouveau'): void {
+    this.edition.set(cible);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  surEnregistrement({ mouvement, video }: MouvementEnregistre): void {
+    this.mouvements.update((liste) =>
+      [...liste.filter((m) => m.id !== mouvement.id), mouvement].sort((a, b) => a.nom.localeCompare(b.nom)),
+    );
+    this.edition.set(null);
+    this.filtre.set(mouvement.nom); // montre la ligne enregistrée et l'avancement de sa vidéo
+    if (video) this.demarrerUpload(mouvement, video);
   }
 
   etatPour(mouvementId: string): EtatUpload | undefined {
@@ -105,6 +132,11 @@ export class AdminVideosComponent implements OnInit, OnDestroy {
   }
 
   private demarrerUpload(mouvement: Mouvement, fichier: File): void {
+    if (fichier.size > TAILLE_VIDEO_MAX) {
+      const message = this.translate.instant('admin.erreurTaille') as string;
+      this.mettreAJourEtat(mouvement.id, { phase: 'erreur', progression: 0, message });
+      return;
+    }
     this.mettreAJourEtat(mouvement.id, { phase: 'envoi', progression: 0 });
 
     this.mouvementService.creerUploadVideo(mouvement.id).subscribe({

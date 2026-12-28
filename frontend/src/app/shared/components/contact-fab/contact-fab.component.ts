@@ -1,14 +1,20 @@
 import { Component, HostListener, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { estActive } from '../../../core/guards/fonctionnalite.guard';
 
 const SEUIL_AFFICHAGE_PX = 160;
 
 @Component({
   selector: 'app-contact-fab',
   standalone: true,
+  imports: [RouterLink, TranslatePipe],
   templateUrl: './contact-fab.component.html',
   styleUrls: ['./contact-fab.component.css'],
 })
 export class ContactFabComponent {
+  readonly estActive = estActive;
+
   ouvert = signal(false);
   // Masqué tant qu'on est en haut de page : sur mobile, la hauteur d'écran varie
   // énormément (iPhone SE ≈ 667px, autres ≈ 900px+) et le bouton fixe peut sinon

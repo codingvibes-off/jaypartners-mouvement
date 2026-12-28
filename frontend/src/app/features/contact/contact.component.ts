@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { estActive } from '../../core/guards/fonctionnalite.guard';
 
 interface ReseauContact {
   nom: string;
@@ -19,6 +20,7 @@ interface ReseauContact {
   styleUrls: ['./contact.component.css'],
 })
 export class ContactComponent {
+  /** Calendly disparaît dès que la réservation se fait sur le site. */
   readonly reseaux: ReseauContact[] = [
     {
       nom: 'WhatsApp',
@@ -56,5 +58,5 @@ export class ContactComponent {
       descriptionKey: 'contact.calendlyDescription',
       href: 'https://calendly.com/jaypartners-coach',
     },
-  ];
+  ].filter((reseau) => reseau.nom !== 'Calendly' || !estActive('coaching'));
 }

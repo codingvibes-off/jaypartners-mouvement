@@ -1,0 +1,156 @@
+<section class="page">
+  <a routerLink="/coaching" class="retour">
+    <app-icon nom="arrow-left" [taille]="14"></app-icon> {{ 'coaching.retourOffres' | translate }}
+  </a>
+
+  @if (etat() === 'chargement') {
+    <p class="etat">{{ 'commun.chargement' | translate }}</p>
+  } @else if (etat() === 'erreur') {
+    <p class="etat" role="alert">{{ 'coaching.erreurChargement' | translate }}</p>
+  } @else {
+    <h1>{{ offre()!.nom | localise: offre()!.nomEn : lang.langue() }}</h1>
+    <p class="sous-titre">
+      {{ (offre()!.nombreSeances === 1 ? 'coaching.uneSeance' : 'coaching.nSeances') | translate: { n: offre()!.nombreSeances } }}
+      · {{ 'coaching.duree' | translate: { n: dureeMin() } }} · {{ offre()!.prixCentimes / 100 }} €
+    </p>
+
+    @if (!creneaux().length) {
+      <p class="alerte">
+        {{ 'coaching.aucunCreneau' | translate }}
+        <a routerLink="/contact">{{ 'nav.contact' | translate }}</a>
+      </p>
+    }
+    @if (erreur()) {
+      <p class="alerte erreur" role="alert">{{ erreur() }}</p>
+    }
+      <div class="colonnes">
+        @if (etape() === 'creneaux') {
+        <div class="panneau">
+          <div class="nav-mois">
+            <button type="button" class="btn-nav" [disabled]="mois() <= premierMois()" (click)="changerMois(-1)" [attr.aria-label]="'calendrier.moisPrecedent' | translate">
+              <app-icon nom="chevron-left" [taille]="16"></app-icon>
+            </button>
+            <h2 aria-live="polite">{{ libelleMois() }}</h2>
+            <button type="button" class="btn-nav" [disabled]="mois() >= dernierMois()" (click)="changerMois(1)" [attr.aria-label]="'calendrier.moisSuivant' | translate">
+              <app-icon nom="chevron-right" [taille]="16"></app-icon>
+            </button>
+          </div>
+          <div class="grille jours-semaine" aria-hidden="true">
+            @for (jour of ('calendrier.jours' | translate); track $index) {
+              <span>{{ jour }}</span>
+            }
+          </div>
+          <div class="grille">
+            @for (c of cases(); track $index) {
+              @if (c) {
+                <button
+                  type="button"
+                  class="jour"
+                  [disabled]="!creneauxParJour().has(c.cle)"
+                  [class.ouvert]="c.cle === jourOuvert()"
+                  [class.choisi]="jourAvecChoix(c.cle)"
+                  [attr.aria-label]="libelleJour(c.cle)"
+                  [attr.aria-pressed]="c.cle === jourOuvert()"
+                  (click)="jourOuvert.set(c.cle)"
+                >
+                  {{ c.numero }}
+                </button>
+              } @else {
+                <span></span>
+              }
+            }
+          </div>
+        </div>
+
+        <div class="panneau">
+          <h2>{{ jourOuvert() ? libelleJour(jourOuvert()!) : ('coaching.choisisJour' | translate) }}</h2>
+          <p class="note">{{ 'coaching.heureParis' | translate }}</p>
+          <div class="horaires">
+            @for (creneau of creneauxDuJour(); track creneau.debut) {
+              <button
+                type="button"
+                class="horaire"
+                [class.choisi]="estChoisi(creneau)"
+                [disabled]="complet() && !estChoisi(creneau)"
+                [attr.aria-pressed]="estChoisi(creneau)"
+                (click)="basculer(creneau)"
+              >
+                {{ creneau.heure }}
+              </button>
+            }
+          </div>
+        </div>
+        } @else {
+        <form class="panneau formulaire" (ngSubmit)="payer()" #f="ngForm">
+          <fieldset class="lieux">
+            <legend>{{ 'coaching.ouCoaching' | translate }}</legend>
+            @for (choix of lieux; track choix) {
+              <label class="lieu" [class.choisi]="lieu === choix">
+                <input type="radio" name="lieu" required [value]="choix" [(ngModel)]="lieu" />
+                <span>
+                  {{ 'coaching.lieux.' + choix | translate }}
+                  @if (choix === 'FITNESS_PARK') { <small>{{ 'coaching.adresseFitnessPark' | translate }}</small> }
+                </span>
+              </label>
+            }
+          </fieldset>
+          @if (lieu === 'DOMICILE') {
+            <div class="champs champ-adresse">
+              <label>{{ 'coaching.adresseSeance' | translate }}<input name="adresseSeance" autocomplete="street-address" maxlength="300" required pattern=".*\S.*" [(ngModel)]="adresseSeance" /></label>
+            </div>
+          }
+          <h2>{{ 'coaching.coordonnees' | translate }}</h2>
+          <div class="champs">
+            <label>{{ 'auth.prenom' | translate }}<input name="prenom" autocomplete="given-name" maxlength="100" required [(ngModel)]="coordonnees.prenom" /></label>
+            <label>{{ 'agenda.nom' | translate }}<input name="nom" autocomplete="family-name" maxlength="100" required [(ngModel)]="coordonnees.nom" /></label>
+            <label>{{ 'auth.email' | translate }}<input type="email" name="email" autocomplete="email" maxlength="200" required email [(ngModel)]="coordonnees.email" /></label>
+            <label>{{ 'agenda.telephone' | translate }}<input type="tel" name="telephone" autocomplete="tel" maxlength="30" pattern="[+0-9 ().\-]*" [(ngModel)]="coordonnees.telephone" /></label>
+            <label>{{ 'agenda.anneeNaissance' | translate }}<input type="number" name="anneeNaissance" autocomplete="bday-year" min="1900" [max]="anneeEnCours" step="1" [(ngModel)]="coordonnees.anneeNaissance" /></label>
+          </div>
+          <label class="cgv">
+            <input type="checkbox" name="cgv" required [(ngModel)]="coordonnees.cgv" />
+            <span>
+              {{ 'coaching.accepte' | translate }}
+              @if (liensLegaux.cgv) { <a [href]="liensLegaux.cgv" target="_blank" rel="noopener">{{ 'coaching.cgv' | translate }}</a> } @else { {{ 'coaching.cgv' | translate }} }
+              {{ 'coaching.et' | translate }}
+              @if (liensLegaux.confidentialite) { <a [href]="liensLegaux.confidentialite" target="_blank" rel="noopener">{{ 'coaching.confidentialite' | translate }}</a> } @else { {{ 'coaching.confidentialite' | translate }} }
+            </span>
+          </label>
+          <div class="boutons">
+            <button type="button" class="btn-secondaire" (click)="etape.set('creneaux')">{{ 'coaching.modifierCreneaux' | translate }}</button>
+            <button class="btn-primaire" [disabled]="f.invalid || envoiEnCours()">
+              {{ (envoiEnCours() ? 'coaching.redirection' : 'coaching.payer') | translate: { prix: offre()!.prixCentimes / 100 } }}
+            </button>
+          </div>
+          <p class="note">{{ 'coaching.paiementSecurise' | translate }}</p>
+        </form>
+        }
+
+        <aside class="panneau">
+          <p class="compteur" aria-live="polite">
+            {{ (selection().length > 1 ? 'coaching.compteurPluriel' : 'coaching.compteur') | translate: { n: selection().length, total: offre()!.nombreSeances } }}
+          </p>
+          <ul class="choix">
+            @for (creneau of selection(); track creneau.debut) {
+              <li>
+                <span><strong>{{ libelleJour(creneau.jour) }}</strong>{{ creneau.heure }}</span>
+                <button type="button" class="retirer" [hidden]="etape() !== 'creneaux'" (click)="basculer(creneau)" [attr.aria-label]="('coaching.retirer' | translate) + ' ' + libelleJour(creneau.jour) + ' ' + creneau.heure">
+                  <app-icon nom="close" [taille]="14"></app-icon>
+                </button>
+              </li>
+            }
+          </ul>
+          @if (etape() === 'creneaux') {
+            <button type="button" class="btn-primaire" [disabled]="!complet()" (click)="etape.set('coordonnees'); erreur.set(null)">
+              {{ 'coaching.continuer' | translate }}
+            </button>
+            @if (!complet()) {
+              <p class="note">{{ 'coaching.choisisEncore' | translate: { n: offre()!.nombreSeances - selection().length } }}</p>
+            }
+          } @else {
+            <p class="total"><span>{{ 'coaching.total' | translate }}</span><strong>{{ offre()!.prixCentimes / 100 }} €</strong></p>
+          }
+        </aside>
+      </div>
+  }
+</section>

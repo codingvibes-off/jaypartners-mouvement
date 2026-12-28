@@ -1,0 +1,93 @@
+.page {
+  max-width: 720px;
+  min-height: 50vh;
+  margin: 0 auto;
+  padding: 72px 48px 100px;
+}
+
+.carte {
+  padding: 40px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.carte.paye {
+  border-color: var(--accent-primary);
+}
+
+h1 {
+  font-size: clamp(36px, 5vw, 52px);
+  line-height: 1.05;
+}
+
+.paye h1,
+.paye .statut {
+  color: var(--accent-primary);
+}
+
+.texte {
+  margin-top: 16px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+dl {
+  margin: 28px 0;
+}
+
+dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+dt {
+  color: var(--text-secondary);
+}
+
+dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 700;
+}
+
+.statut {
+  text-transform: uppercase;
+}
+
+.rdv {
+  display: block;
+  line-height: 1.7;
+}
+
+.rdv::first-letter {
+  text-transform: uppercase;
+}
+
+.erreur {
+  margin-bottom: 16px;
+  color: var(--danger);
+}
+
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: 40px 20px 72px;
+  }
+
+  .carte {
+    padding: 24px 20px;
+  }
+}

@@ -15,6 +15,9 @@ const mouvementsRoutes = require("./routes/mouvements");
 const historiqueRoutes = require("./routes/historique");
 const engagementsRoutes = require("./routes/engagements");
 const achatsRoutes = require("./routes/achats");
+const coachingRoutes = require("./routes/coaching");
+const adminAgendaRoutes = require("./routes/adminAgenda");
+const { demarrerEntretien } = require("./lib/commandes");
 const { webhookAchats } = require("./routes/stripeWebhook");
 
 const app = express();
@@ -66,6 +69,8 @@ app.use("/api/mouvements", mouvementsRoutes);
 app.use("/api/historique", historiqueRoutes);
 app.use("/api/engagements", engagementsRoutes);
 app.use("/api/achats", limitePaiement, achatsRoutes);
+app.use("/api/coaching", coachingRoutes);
+app.use("/api/admin/agenda", adminAgendaRoutes);
 
 // Gestion des erreurs globales
 app.use((err, req, res, next) => {
@@ -76,4 +81,5 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`API Jaypartner's Mouvement démarrée sur http://localhost:${PORT}`);
+  demarrerEntretien();
 });

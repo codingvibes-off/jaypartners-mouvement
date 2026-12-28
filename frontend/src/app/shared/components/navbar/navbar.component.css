@@ -201,8 +201,8 @@
 
 @media (max-width: 720px) {
   .btn-inscription {
-    padding: 9px 16px;
-    font-size: 13px;
+    padding: 9px 10px;
+    font-size: 12px;
   }
 }
 
@@ -327,4 +327,62 @@
 
 .menu-mobile-link.actif {
   color: var(--accent-primary);
+}
+
+/* ADAPTATION À LA PLACE DISPONIBLE — classes posées par ajusterMenu() quand les onglets ne
+   tiennent pas : d'abord un menu resserré, puis le menu burger. */
+.navbar.serre .navbar-inner {
+  max-width: 1600px;
+  padding-left: 24px;
+  padding-right: 24px;
+  gap: 12px;
+}
+
+.navbar.serre .actions {
+  gap: 10px;
+}
+
+.navbar.serre .menu-pilule {
+  gap: 0;
+  padding: 5px;
+}
+
+.navbar.serre .menu-link {
+  padding: 9px;
+  font-size: 13px;
+}
+
+.navbar.compact .menu-pilule {
+  display: none;
+}
+
+.navbar.compact .burger,
+.navbar.compact .menu-mobile {
+  display: flex;
+}
+
+.navbar.mesure * {
+  transition: none !important;
+}
+
+/* DÉCONNEXION — dans le volet burger sur téléphone, faute de place dans le bandeau. */
+.menu-mobile-deconnexion {
+  display: none;
+  background: none;
+  border: none;
+  text-align: left;
+}
+
+@media (max-width: 720px) {
+  .actions {
+    gap: 6px;
+  }
+
+  .btn-deconnexion {
+    display: none;
+  }
+
+  .menu-mobile-deconnexion {
+    display: block;
+  }
 }

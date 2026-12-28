@@ -27,14 +27,20 @@
           <app-icon nom="lock" [taille]="16"></app-icon>
           {{ achatEnCours() ? ('achat.enCours' | translate) : ('achat.acheter' | translate: { prix: (seance()!.prixCentimes! / 100).toFixed(2) }) }}
         </button>
-        <a
-          href="https://calendly.com/jaypartners-coach"
-          target="_blank"
-          rel="noopener"
-          class="btn-secondaire"
-        >
-          <app-icon nom="calendar" [taille]="16"></app-icon> {{ 'seanceDetail.rendezVous' | translate }}
-        </a>
+        @if (estActive('coaching')) {
+          <a routerLink="/coaching" class="btn-secondaire">
+            <app-icon nom="calendar" [taille]="16"></app-icon> {{ 'seanceDetail.rendezVous' | translate }}
+          </a>
+        } @else {
+          <a
+            href="https://calendly.com/jaypartners-coach"
+            target="_blank"
+            rel="noopener"
+            class="btn-secondaire"
+          >
+            <app-icon nom="calendar" [taille]="16"></app-icon> {{ 'seanceDetail.rendezVous' | translate }}
+          </a>
+        }
       </div>
       @if (erreurAchat()) {
         <p class="erreur-achat">{{ erreurAchat() }}</p>
@@ -47,14 +53,20 @@
         <button class="btn-secondaire" (click)="telechargerProgramme()">
           <app-icon nom="download" [taille]="16"></app-icon> {{ 'seanceDetail.telecharger' | translate }}
         </button>
-        <a
-          href="https://calendly.com/jaypartners-coach"
-          target="_blank"
-          rel="noopener"
-          class="btn-secondaire"
-        >
-          <app-icon nom="calendar" [taille]="16"></app-icon> {{ 'seanceDetail.rendezVous' | translate }}
-        </a>
+        @if (estActive('coaching')) {
+          <a routerLink="/coaching" class="btn-secondaire">
+            <app-icon nom="calendar" [taille]="16"></app-icon> {{ 'seanceDetail.rendezVous' | translate }}
+          </a>
+        } @else {
+          <a
+            href="https://calendly.com/jaypartners-coach"
+            target="_blank"
+            rel="noopener"
+            class="btn-secondaire"
+          >
+            <app-icon nom="calendar" [taille]="16"></app-icon> {{ 'seanceDetail.rendezVous' | translate }}
+          </a>
+        }
       </div>
     }
   </section>

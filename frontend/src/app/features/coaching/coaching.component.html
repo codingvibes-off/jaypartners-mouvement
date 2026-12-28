@@ -1,0 +1,26 @@
+<section class="entete">
+  <span class="badge">{{ 'coaching.badge' | translate }}</span>
+  <h1 [innerHTML]="'coaching.titre' | translate"></h1>
+  <p class="sous-titre">{{ 'coaching.sousTitre' | translate }}</p>
+</section>
+
+@if (etat() === 'chargement') {
+  <p class="etat">{{ 'commun.chargement' | translate }}</p>
+} @else if (etat() === 'erreur') {
+  <p class="etat" role="alert">{{ 'coaching.erreurChargement' | translate }}</p>
+} @else {
+  <section class="grille-offres">
+    @for (offre of offres(); track offre.id) {
+      <article class="carte-offre">
+        <h2>{{ offre.nom | localise: offre.nomEn : lang.langue() }}</h2>
+        <p class="nombre-seances">
+          {{ (offre.nombreSeances === 1 ? 'coaching.uneSeance' : 'coaching.nSeances') | translate: { n: offre.nombreSeances } }}
+        </p>
+        <p class="prix">{{ offre.prixCentimes / 100 }} €</p>
+        <a [routerLink]="['/coaching', offre.id]" class="btn-primaire">
+          {{ (offre.nombreSeances === 1 ? 'coaching.reserverSeance' : 'coaching.reserverPack') | translate }}
+        </a>
+      </article>
+    }
+  </section>
+}

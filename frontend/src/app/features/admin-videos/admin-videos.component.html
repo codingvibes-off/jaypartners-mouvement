@@ -4,6 +4,22 @@
   <p class="sous-titre">
     {{ 'admin.sousTitre' | translate }}
   </p>
+  @if (estActive('coaching')) {
+    <a routerLink="/admin/agenda" class="btn-secondaire lien-agenda">
+      <app-icon nom="calendar" [taille]="16"></app-icon> {{ 'agenda.titre' | translate }}
+    </a>
+  }
+
+  @if (edition()) {
+    <app-mouvement-form
+      [mouvement]="mouvementEdite"
+      [existants]="mouvements()"
+      (enregistre)="surEnregistrement($event)"
+      (ferme)="edition.set(null)"
+    ></app-mouvement-form>
+  } @else {
+    <button type="button" class="btn-primaire btn-creer" (click)="ouvrir('nouveau')">+ {{ 'admin.creer' | translate }}</button>
+  }
 
   <input
     type="text"
@@ -35,6 +51,10 @@
               <div class="remplissage" [style.width.%]="etatPour(mouvement.id)?.progression"></div>
             </div>
           }
+
+          <button type="button" class="btn-secondaire" [disabled]="edition() !== null" (click)="ouvrir(mouvement)">
+            {{ 'admin.modifier' | translate }}
+          </button>
 
           <label class="btn-secondaire btn-upload">
             <app-icon nom="upload" [taille]="14"></app-icon>

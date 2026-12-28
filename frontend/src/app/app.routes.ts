@@ -53,6 +53,35 @@ export const routes: Routes = [
       import('./features/programmes/programmes.component').then((m) => m.ProgrammesComponent),
   },
   {
+    path: 'coaching',
+    title: "Prise de rendez-vous coaching",
+    canMatch: [fonctionnaliteGuard('coaching')],
+    loadComponent: () =>
+      import('./features/coaching/coaching.component').then((m) => m.CoachingComponent),
+  },
+  {
+    path: 'coaching/commande/:id',
+    title: "Ma réservation",
+    canMatch: [fonctionnaliteGuard('coaching')],
+    loadComponent: () =>
+      import('./features/commande/commande.component').then((m) => m.CommandeComponent),
+  },
+  {
+    path: 'coaching/:offreId',
+    title: "Choisir mes créneaux",
+    canMatch: [fonctionnaliteGuard('coaching')],
+    loadComponent: () =>
+      import('./features/reservation/reservation.component').then((m) => m.ReservationComponent),
+  },
+  {
+    path: 'admin/agenda',
+    title: "Agenda coaching",
+    canMatch: [fonctionnaliteGuard('coaching')],
+    canActivate: [adminGuard],
+    loadComponent: () =>
+      import('./features/admin-agenda/admin-agenda.component').then((m) => m.AdminAgendaComponent),
+  },
+  {
     path: 'about',
     title: "À propos de votre coach",
     loadComponent: () =>

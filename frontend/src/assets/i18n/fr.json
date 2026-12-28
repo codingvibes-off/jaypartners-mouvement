@@ -11,7 +11,8 @@
     "connexion": "Connexion",
     "inscription": "S'inscrire",
     "deconnexion": "Déconnexion",
-    "duo": "Duo"
+    "duo": "Duo",
+    "coaching": "Prise de rendez-vous – Coaching"
   },
   "lang": {
     "fr": "FR",
@@ -98,12 +99,30 @@
     "aucunProgramme": "📭 Aucun programme disponible pour cet univers pour le moment."
   },
   "univers": {
-    "force": { "label": "Force", "tagline": "Construis ta puissance brute." },
-    "pilates": { "label": "Pilates", "tagline": "Contrôle, gainage, précision." },
-    "mobilite": { "label": "Mobilité", "tagline": "Amplitude, souplesse, récupération." },
-    "athletisme": { "label": "Athlétisme", "tagline": "Vitesse, cardio, foulée." },
-    "hyrox": { "label": "Hyrox", "tagline": "La course fonctionnelle ultime." },
-    "explosivite": { "label": "Explosivité", "tagline": "Puissance et détente verticale." }
+    "force": {
+      "label": "Force",
+      "tagline": "Construis ta puissance brute."
+    },
+    "pilates": {
+      "label": "Pilates",
+      "tagline": "Contrôle, gainage, précision."
+    },
+    "mobilite": {
+      "label": "Mobilité",
+      "tagline": "Amplitude, souplesse, récupération."
+    },
+    "athletisme": {
+      "label": "Athlétisme",
+      "tagline": "Vitesse, cardio, foulée."
+    },
+    "hyrox": {
+      "label": "Hyrox",
+      "tagline": "La course fonctionnelle ultime."
+    },
+    "explosivite": {
+      "label": "Explosivité",
+      "tagline": "Puissance et détente verticale."
+    }
   },
   "seanceDetail": {
     "chargement": "Chargement de la séance...",
@@ -117,7 +136,15 @@
   "engagement": {
     "titre": "Prends l'engagement",
     "texte": "Pour de vrais résultats, suis cette séance pendant au moins 1 mois. Choisis ton jour fixe :",
-    "jours": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"],
+    "jours": [
+      "Lundi",
+      "Mardi",
+      "Mercredi",
+      "Jeudi",
+      "Vendredi",
+      "Samedi",
+      "Dimanche"
+    ],
     "confirmation": "Engagement pris pour le {{jour}}. Rendez-vous chaque semaine pendant au moins 4 semaines.",
     "changerJour": "Changer de jour",
     "annuler": "Annuler l'engagement",
@@ -159,7 +186,15 @@
     "vide": "Tu n'as pas encore validé de séance. Lance un entraînement pour commencer !",
     "moisPrecedent": "Mois précédent",
     "moisSuivant": "Mois suivant",
-    "jours": ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"],
+    "jours": [
+      "Lun",
+      "Mar",
+      "Mer",
+      "Jeu",
+      "Ven",
+      "Sam",
+      "Dim"
+    ],
     "seancesDu": "Séances du {{jour}}",
     "seanceParDefaut": "Séance",
     "recapVide": "Clique sur un jour marqué d'un point pour voir le récap des séances faites."
@@ -196,7 +231,8 @@
     },
     "q7": {
       "question": "Comment contacter Jay ou suivre l'actu sur les réseaux ?",
-      "reponse": "Rends-toi sur la page Contact, ou utilise le bouton flottant en bas à droite de l'écran : tu y trouveras WhatsApp, Instagram, TikTok, YouTube, LinkedIn et Calendly pour réserver un coaching."
+      "reponse": "Rends-toi sur la page Contact, ou utilise le bouton flottant en bas à droite de l'écran : tu y trouveras WhatsApp, Instagram, TikTok, YouTube, LinkedIn et Calendly pour réserver un coaching.",
+      "reponseCoaching": "Rends-toi sur la page Contact, ou utilise le bouton flottant en bas à droite de l'écran : tu y trouveras WhatsApp, Instagram, TikTok, YouTube et LinkedIn. Pour réserver un coaching, va sur « Prise de rendez-vous – Coaching » dans le menu."
     },
     "q8": {
       "question": "J'ai oublié mon mot de passe, ou un souci technique : que faire ?",
@@ -287,8 +323,8 @@
     "plusInfos": "Plus d'infos"
   },
   "admin": {
-    "titre": "Vidéos des mouvements",
-    "sousTitre": "Uploade une vidéo pour chaque mouvement. L'encodage Cloudflare Stream prend généralement quelques dizaines de secondes.",
+    "titre": "Mouvements et vidéos",
+    "sousTitre": "Crée tes mouvements, modifie leur titre et leurs informations, et ajoute leur vidéo. L'encodage de la vidéo prend généralement quelques dizaines de secondes.",
     "recherche": "Rechercher un mouvement…",
     "chargement": "Chargement des mouvements…",
     "aucunResultat": "Aucun mouvement ne correspond à cette recherche.",
@@ -302,10 +338,190 @@
     "erreurDemarrageUpload": "Impossible de démarrer l'upload",
     "erreurEnvoi": "Échec de l'envoi vers Cloudflare",
     "erreurEncodage": "Échec de l'encodage",
-    "erreurEncodageLong": "Encodage trop long, réessaie plus tard"
+    "erreurEncodageLong": "Encodage trop long, réessaie plus tard",
+    "creer": "Créer un mouvement",
+    "modifier": "Modifier",
+    "erreurTaille": "Vidéo trop lourde (200 Mo maximum)",
+    "form": {
+      "titreCreer": "Nouveau mouvement",
+      "titreModifier": "Modifier le mouvement",
+      "obligatoires": "Les champs avec * sont obligatoires.",
+      "nom": "Titre *",
+      "muscleprincipal": "Muscle principal *",
+      "niveau": "Niveau *",
+      "dureeConseillee": "Durée conseillée (secondes)",
+      "video": "Vidéo * (200 Mo maximum)",
+      "videoRemplacer": "Remplacer la vidéo (facultatif)",
+      "description": "Description",
+      "musclesSecondaires": "Muscles secondaires (séparés par des virgules)",
+      "materiel": "Matériel (séparé par des virgules)",
+      "erreursFrequentes": "Erreurs fréquentes (une par ligne)",
+      "regression": "Version plus facile",
+      "progression": "Version plus difficile",
+      "seances": "Séances contenant ce mouvement ({{n}})",
+      "seancesAide": "Un mouvement n'apparaît dans une séance que si tu la coches ici. Il est ajouté à la fin de la séance.",
+      "anglais": "Traduction anglaise (facultatif)",
+      "anglaisAide": "Sans traduction, le texte français est affiché.",
+      "enregistrer": "Enregistrer",
+      "annuler": "Annuler",
+      "erreur": "L'enregistrement a échoué. Réessaie.",
+      "erreurChargement": "Impossible de charger les séances. Ferme le formulaire et réessaie.",
+      "nomEn": "Titre en anglais (facultatif)",
+      "muscleprincipalEn": "Muscle principal"
+    }
   },
   "pdf": {
     "mouvements": "Mouvements de la séance",
     "series": "séries"
+  },
+  "coaching": {
+    "badge": "Coaching",
+    "titre": "Réserve ton <span class=\"accent-gold\">coaching.</span>",
+    "sousTitre": "Choisis ton offre, puis les créneaux qui te conviennent.",
+    "uneSeance": "1 séance de coaching",
+    "nSeances": "{{n}} séances de coaching",
+    "reserverSeance": "Réserver ma séance",
+    "reserverPack": "Réserver mon pack",
+    "erreurChargement": "Impossible de charger la page pour le moment. Réessaie dans quelques instants.",
+    "retourOffres": "Retour aux offres",
+    "duree": "{{n}} min par séance",
+    "aucunCreneau": "Aucun créneau disponible pour le moment. Contacte-moi pour trouver une date.",
+    "heureParis": "Horaires en heure de Paris",
+    "compteur": "Vous avez sélectionné {{n}} séance sur {{total}}.",
+    "compteurPluriel": "Vous avez sélectionné {{n}} séances sur {{total}}.",
+    "retirer": "Retirer",
+    "continuer": "Continuer",
+    "choisisEncore": "Séances restantes à sélectionner : {{n}}",
+    "choisisJour": "Choisis un jour",
+    "coordonnees": "Tes coordonnées",
+    "accepte": "J'accepte les",
+    "cgv": "conditions générales de vente",
+    "et": "et la",
+    "confidentialite": "politique de confidentialité",
+    "modifierCreneaux": "Modifier mes créneaux",
+    "payer": "Payer {{prix}} €",
+    "redirection": "Redirection vers le paiement...",
+    "paiementSecurise": "Paiement sécurisé par Stripe. Tes créneaux sont bloqués pendant 30 minutes.",
+    "total": "Total",
+    "erreurFormulaire": "Vérifie tes coordonnées, un champ est incorrect.",
+    "erreurTentatives": "Trop de tentatives. Réessaie dans quelques minutes.",
+    "erreurIndisponible": "Le paiement en ligne n'est pas encore disponible.",
+    "erreurPaiement": "Le paiement n'a pas pu démarrer. Aucun montant n'a été débité, réessaie.",
+    "erreurCreneauPris": "Un de tes créneaux vient d'être réservé. Choisis-en un autre.",
+    "statuts": {
+      "EN_ATTENTE": "En attente",
+      "PAYE": "Payé",
+      "ECHOUE": "Échoué",
+      "REMBOURSE": "Remboursé"
+    },
+    "commande": {
+      "introuvable": "Réservation introuvable. Vérifie le lien reçu.",
+      "payeTitre": "Paiement confirmé !",
+      "payeTexte": "Votre réservation JayPartners est validée. Vous allez recevoir un e-mail de confirmation avec votre facture et le récapitulatif de vos séances.",
+      "echecTitre": "Paiement non confirmé",
+      "echecTexte": "Votre paiement n'a pas pu être confirmé. Aucun rendez-vous n'est définitivement validé. Vous pouvez réessayer votre paiement.",
+      "attenteTitre": "Confirmation en cours",
+      "attenteTexte": "Nous attendons la confirmation de votre paiement. Cette page se met à jour toute seule.",
+      "attenteLongue": "La confirmation prend plus de temps que prévu. Ne payez pas une seconde fois : vous recevrez un e-mail dès qu'elle arrive.",
+      "rembourseTitre": "Paiement remboursé",
+      "rembourseTexte": "Cette commande a été remboursée. Les séances à venir ne sont plus réservées.",
+      "pack": "Pack",
+      "montant": "Montant payé",
+      "rendezVous": "Rendez-vous",
+      "statut": "Statut du paiement",
+      "facture": "Télécharger la facture",
+      "reprendre": "Réessayer le paiement",
+      "autresCreneaux": "Choisir d'autres créneaux",
+      "erreur": "L'opération n'a pas abouti. Réessaie.",
+      "lieu": "Lieu"
+    },
+    "ouCoaching": "Où veux-tu faire ton coaching ?",
+    "lieux": {
+      "FITNESS_PARK": "Salle Fitness Park",
+      "DOMICILE": "À domicile"
+    },
+    "adresseSeance": "Adresse du coaching (rue, code postal, ville)",
+    "adresseFitnessPark": "600 Avenue de Paris, 79000 Niort"
+  },
+  "agenda": {
+    "anneeNaissance": "Année de naissance (facultatif)",
+    "clients": {
+      "titre": "Mes clients",
+      "singulier": "client",
+      "pluriel": "clients",
+      "aide": "Répartition par âge. Touche une barre pour voir les clients de cette tranche.",
+      "repartition": "Nombre de clients par tranche d'âge",
+      "liste": "Liste des clients",
+      "triJeunes": "Tri : du plus jeune au plus âgé",
+      "triAges": "Tri : du plus âgé au plus jeune",
+      "tous": "Voir tous les clients",
+      "age": "{{n}} ans",
+      "tranches": {
+        "moins18": "-18",
+        "18-24": "18-24",
+        "25-34": "25-34",
+        "35-44": "35-44",
+        "45-54": "45-54",
+        "55-64": "55-64",
+        "65plus": "65+",
+        "inconnu": "Inconnu"
+      }
+    },
+    "titre": "Agenda coaching",
+    "sousTitre": "Tes horaires, tes absences et tes rendez-vous. Les clients ne voient que les créneaux libres.",
+    "retour": "Retour à l'administration",
+    "enregistre": "Enregistré.",
+    "erreur": "Une erreur est survenue. Réessaie.",
+    "rendezVous": "Rendez-vous à venir",
+    "aucunRendezVous": "Aucun rendez-vous à venir.",
+    "enAttente": "Paiement en cours",
+    "confirmerAnnulation": "Supprimer {{nom}} du créneau du {{date}} ? Le créneau redeviendra réservable et le client sera prévenu par e-mail. Il n'est pas remboursé automatiquement.",
+    "ajouterRendezVous": "Ajouter un rendez-vous pris hors du site",
+    "date": "Date",
+    "heure": "Heure",
+    "nom": "Nom",
+    "telephone": "Téléphone (facultatif)",
+    "ajouter": "Ajouter",
+    "horaires": "Horaires de la semaine",
+    "horairesAide": "Sans horaire, aucun créneau n'est proposé ce jour-là. Heure de Paris.",
+    "ajouterPlage": "Ajouter une plage",
+    "de": "Heure de début",
+    "a": "Heure de fin",
+    "enregistrer": "Enregistrer",
+    "supprimer": "Supprimer",
+    "reglages": "Réglages des séances",
+    "duree": "Durée d'une séance (min)",
+    "pause": "Pause entre deux séances (min)",
+    "delai": "Délai minimum avant réservation (h)",
+    "horizon": "Réservable jusqu'à (jours)",
+    "absences": "Absences et congés",
+    "du": "Du",
+    "au": "Au (inclus)",
+    "motif": "Motif (facultatif)",
+    "jours": {
+      "LUNDI": "Lundi",
+      "MARDI": "Mardi",
+      "MERCREDI": "Mercredi",
+      "JEUDI": "Jeudi",
+      "VENDREDI": "Vendredi",
+      "SAMEDI": "Samedi",
+      "DIMANCHE": "Dimanche"
+    },
+    "commandes": "Commandes payées",
+    "aucuneCommande": "Aucune commande pour le moment.",
+    "seancesRestantes": "{{n}} séance(s) restante(s) sur {{total}}",
+    "emailsNonConfigures": "Le service d'e-mail n'est pas configuré : les messages restent en attente.",
+    "emailsNonEnvoyes": "{{n}} e-mail(s) non envoyé(s)",
+    "renvoyer": "Renvoyer les e-mails",
+    "facture": "Facture",
+    "supprimerClient": "Supprimer du créneau",
+    "ajouteManuellement": "Ajouté à la main",
+    "payeLe": "Payé le {{date}}",
+    "statuts": {
+      "EN_ATTENTE_PAIEMENT": "en attente",
+      "ANNULEE": "supprimé",
+      "TERMINEE": "terminé"
+    },
+    "nonPrevenu": "L'e-mail d'annulation n'a pas pu être envoyé à {{nom}} ({{email}}) pour la séance du {{date}}. Préviens cette personne directement."
   }
 }
